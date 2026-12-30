@@ -1,0 +1,23 @@
+name: Fine-tuning code and data pipeline checks
+on:
+  push:
+  pull_request:
+jobs:
+  unit-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: python scripts/make_smoke_dataset.py --count 120
+      - run: python scripts/prepare_data.py --source jsonl --input data/sample/toy_instructions.jsonl --output data/smoke
+      - run: python -m compileall -q src scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-smoke-manifest
+          path: data/smoke/manifest.json
+# GPU training is deliberately not run on public GitHub-hosted CPU runners.
+# See docs/GPU_RUNBOOK.md for the opt-in GPU training commands.

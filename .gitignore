@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+data/processed/
+data/smoke/
+data/sample/*.jsonl
+artifacts/
+results/base/
+results/adapter/
+results/comparison.json
+results/*.png
+*.safetensors
+.env
+wandb/

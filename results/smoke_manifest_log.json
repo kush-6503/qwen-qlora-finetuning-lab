@@ -1,0 +1,36 @@
+{
+  "source": "data/sample/toy_instructions.jsonl",
+  "original_rows_used": 120,
+  "seed": 42,
+  "cleanup": {
+    "retained": 120
+  },
+  "partition_sizes": {
+    "train": 96,
+    "val": 12,
+    "test": 12
+  },
+  "categories": {
+    "train": {
+      "formatting": 32,
+      "classification": 32,
+      "arithmetic": 32
+    },
+    "val": {
+      "arithmetic": 4,
+      "classification": 4,
+      "formatting": 4
+    },
+    "test": {
+      "arithmetic": 4,
+      "classification": 4,
+      "formatting": 4
+    }
+  },
+  "hashes": {
+    "train": "d834a205bc2f165207387c3125e15e815ac4b937789a458b2bf64b19de1df1b7",
+    "val": "990ccb55ec074eeddf61161a28c9f917728aa50afec6143d4ed86436f4c5ec32",
+    "test": "53a7f4b3d92379eb2131fd7269d646c0a8a738979e69e0b681392637fde817ff"
+  },
+  "held_out_test_policy": "evaluate once for final report; tune with validation only"
+}
