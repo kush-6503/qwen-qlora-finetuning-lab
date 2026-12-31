@@ -1,6 +1,8 @@
 # Qwen Instruction Fine-Tuning Lab — LoRA vs QLoRA
 
-**Status:** reproducible experiment implementation; **GPU fine-tuning and model-quality gains are NOT yet measured**. The included CI runs code-level and dataset smoke tests, not CUDA training. Never claim a training run, GPU memory number, or accuracy improvement until `training_metrics.json` and both `metrics.json` artifacts exist from a real run.
+**Stack:** Python · PyTorch · Hugging Face · PEFT · TRL · QLoRA · Streamlit · Pytest
+
+**Status:** reproducible experiment implementation; **GPU fine-tuning and model-quality gains are NOT yet measured**. The included CI runs code-level and dataset smoke tests, not CUDA training.
 
 ## Project specification
 
@@ -66,7 +68,7 @@ streamlit run scripts/dashboard.py
 - `results/comparison.json` and plot: measured paired delta and 95% bootstrap CI.
 - CI green check for CPU tests. Optional tracking via screenshots of training curves/`nvidia-smi` (no secrets).
 
-**Never invent an improvement.** If QLoRA does not beat baseline, report that finding and investigate task balance, learning rates, prompt templates, and evaluation validity.
+If QLoRA does not beat the baseline, that result is reported, followed by a review of task balance, learning rates, prompt templates, and evaluation validity.
 
 ## Limitations and integrity checks
 
